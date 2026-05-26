@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mide Adekoya — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --border: #1e1e1e;
+    --accent: #c8f135;
+    --accent2: #f13565;
+    --text: #f0f0f0;
+    --muted: #666;
+    --card: #131313;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 48px 80px;
+    gap: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,241,53,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-left { position: relative; }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,241,53,0.08);
+    border: 1px solid rgba(200,241,53,0.2);
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 32px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(52px, 6vw, 88px);
+    line-height: 0.95;
+    letter-spacing: -3px;
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero-name .accent { color: var(--accent); }
+
+  .hero-role {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: clamp(18px, 2.5vw, 28px);
+    color: var(--muted);
+    letter-spacing: -0.5px;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.35s;
+  }
+
+  .hero-desc {
+    color: #888;
+    font-size: 13px;
+    max-width: 420px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.5s;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.65s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0a;
+    padding: 14px 28px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(200,241,53,0.25);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    padding: 14px 28px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* HERO RIGHT — stats */
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.5s;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 24px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: border-color 0.2s;
+  }
+
+  .stat-card:hover { border-color: rgba(200,241,53,0.3); }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .stat-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--accent);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 48px; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 60px;
+  }
+
+  .section-num {
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(32px, 4vw, 52px);
+    letter-spacing: -2px;
+    line-height: 1;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    margin-left: 16px;
+  }
+
+  /* SKILLS */
+  .skills-bg { background: var(--surface); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2px;
+  }
+
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 32px;
+    transition: border-color 0.2s;
+  }
+
+  .skill-group:hover { border-color: rgba(200,241,53,0.3); }
+
+  .skill-group-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .skill-tag {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: #aaa;
+    font-size: 11px;
+    padding: 5px 12px;
+    letter-spacing: 0.05em;
+  }
+
+  .skill-tag.strong {
+    background: rgba(200,241,53,0.08);
+    border-color: rgba(200,241,53,0.25);
+    color: var(--accent);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 2px;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .project-card:hover { border-color: rgba(200,241,53,0.3); transform: translateY(-4px); }
+  .project-card:hover::before { transform: scaleX(1); }
+
+  .project-tech {
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.7;
+  }
+
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .project-desc {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  .project-type {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+
+  .project-card.featured {
+    grid-column: span 2;
+    background: linear-gradient(135deg, #0f1a00 0%, #131313 60%);
+    border-color: rgba(200,241,53,0.2);
+  }
+
+  .project-card.featured .project-title { font-size: 28px; }
+
+  /* CYBERSEC */
+  .cyb-card {
+    background: linear-gradient(135deg, #1a000a 0%, #131313 60%);
+    border-color: rgba(241,53,101,0.2);
+  }
+
+  .cyb-card .project-tech { color: var(--accent2); }
+  .cyb-card::before { background: var(--accent2); }
+
+  /* ABOUT */
+  .about-bg { background: var(--surface); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: #888;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+  }
+
+  .about-text p strong { color: var(--text); font-family: 'Syne', sans-serif; }
+
+  .interests { margin-top: 40px; }
+
+  .interests-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+
+  .interest-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    color: #888;
+    font-size: 12px;
+  }
+
+  .interest-item::before {
+    content: '→';
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  .education-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 36px;
+    margin-bottom: 2px;
+  }
+
+  .edu-school {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+
+  .edu-degree { color: #888; font-size: 12px; margin-bottom: 4px; }
+  .edu-year { color: var(--accent); font-size: 11px; letter-spacing: 0.1em; }
+
+  .coursework {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 36px;
+  }
+
+  .coursework-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+
+  .course-list { list-style: none; }
+  .course-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    color: #777;
+    font-size: 12px;
+  }
+  .course-list li:last-child { border-bottom: none; }
+
+  /* CONTACT */
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-text {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+
+  .contact-text .accent { color: var(--accent); }
+
+  .contact-sub { color: #666; font-size: 13px; line-height: 1.8; margin-bottom: 40px; }
+
+  .contact-links { display: flex; flex-direction: column; gap: 2px; }
+
+  .contact-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 18px 24px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s, background 0.2s;
+    font-size: 13px;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    background: rgba(200,241,53,0.04);
+    color: var(--accent);
+  }
+
+  .contact-link-arrow { color: var(--muted); transition: color 0.2s, transform 0.2s; }
+  .contact-link:hover .contact-link-arrow { color: var(--accent); transform: translateX(4px); }
+
+  .availability {
+    background: rgba(200,241,53,0.06);
+    border: 1px solid rgba(200,241,53,0.2);
+    padding: 32px;
+  }
+
+  .avail-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+
+  .avail-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .avail-dot {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  .avail-desc { color: #666; font-size: 12px; line-height: 1.8; }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
+    .hero::after { display: none; }
+    section { padding: 70px 24px; }
+    .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .project-card.featured { grid-column: span 1; }
+    footer { flex-direction: column; gap: 8px; text-align: center; padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">MIDE.</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Available for Internships</div>
+    <h1 class="hero-name">MIDE<br><span class="accent">ADEKOYA</span></h1>
+    <p class="hero-role">UI/UX · Web Design · Dev</p>
+    <p class="hero-desc">
+      Computer Science undergraduate at Babcock University building visually engaging digital experiences. Combining design sensibility with a solid programming foundation.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <span class="stat-label">Current Level</span>
+      <span class="stat-value">200L</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Projects Built</span>
+      <span class="stat-value">05+</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Languages</span>
+      <span class="stat-value">07+</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Institution</span>
+      <span class="stat-value" style="font-size:14px;">Babcock Uni.</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Location</span>
+      <span class="stat-value" style="font-size:14px;">Lagos, NG</span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-bg reveal">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Proficient</div>
+      <div class="skill-tags">
+        <span class="skill-tag strong">Python</span>
+        <span class="skill-tag strong">Java</span>
+        <span class="skill-tag strong">JavaScript</span>
+        <span class="skill-tag strong">C</span>
+        <span class="skill-tag strong">C++</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Web & Design</div>
+      <div class="skill-tags">
+        <span class="skill-tag strong">HTML</span>
+        <span class="skill-tag strong">CSS</span>
+        <span class="skill-tag">PHP</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Canva</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Adobe XD</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Tools & Platforms</div>
+      <div class="skill-tags">
+        <span class="skill-tag strong">VS Code</span>
+        <span class="skill-tag strong">Git</span>
+        <span class="skill-tag strong">GitHub</span>
+        <span class="skill-tag">Code::Blocks</span>
+        <span class="skill-tag">CLI</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Interests</div>
+      <div class="skill-tags">
+        <span class="skill-tag strong">UI/UX Design</span>
+        <span class="skill-tag strong">Front-End Dev</span>
+        <span class="skill-tag strong">Cybersecurity</span>
+        <span class="skill-tag">Graphic Design</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="reveal">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card featured">
+      <div class="project-tech">HTML · CSS</div>
+      <div class="project-title">Disney+ Landing Page Clone</div>
+      <div class="project-desc">
+        Recreated the Disney+ streaming platform landing page from scratch. Implemented responsive layout, full-page background styling, call-to-action section, and polished CSS link states. Demonstrates front-end design accuracy and attention to visual detail.
+      </div>
+      <div class="project-type">Personal Project · 2024</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tech">Python · OOP</div>
+      <div class="project-title">Investment Portfolio Tracker</div>
+      <div class="project-desc">
+        Investment tracking system using OOP principles. Base Investment class extended with HouseInvestment subclass. Implements profit calculation and ROI percentage methods.
+      </div>
+      <div class="project-type">Academic Project · 2024</div>
+    </div>
+
+    <div class="project-card cyb-card">
+      <div class="project-tech" style="color:var(--accent2);">Cybersecurity · OWASP</div>
+      <div class="project-title">OWASP Vulnerability Research</div>
+      <div class="project-desc">
+        Practical analysis of SQL Injection and XSS from the OWASP Top 10. Performed live exploitation demos and documented mitigation strategies including parameterized queries and CSP.
+      </div>
+      <div class="project-type">Academic Project · 2025</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tech">C++ · CLI</div>
+      <div class="project-title">Wiki Loan Eligibility Checker</div>
+      <div class="project-desc">
+        Console-based loan eligibility system. Evaluates applications based on salary-to-loan ratio, registration ID, bank account status, and existing obligations.
+      </div>
+      <div class="project-type">Academic Project · 2024</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tech">C · CLI</div>
+      <div class="project-title">Console Calculator</div>
+      <div class="project-desc">
+        Command-line calculator in C using double-precision floats and formatted I/O. Clean demonstration of C fundamentals and arithmetic operations.
+      </div>
+      <div class="project-type">Academic Project · 2024</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tech">JavaScript · Node.js</div>
+      <div class="project-title">Interactive Name Prompt</div>
+      <div class="project-desc">
+        Node.js CLI app using the readline module for async user input. Demonstrates understanding of Node.js modules and asynchronous callback patterns.
+      </div>
+      <div class="project-type">Practice Project · 2024</div>
+    </div>
+
+  </div>
+
+  <div style="margin-top: 24px; text-align:center;">
+    <a href="https://github.com/Ayomide-Adekoya/mide-projects" target="_blank" class="btn-outline" style="display:inline-block;">
+      View All on GitHub →
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about-bg reveal">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">About</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm <strong>Mide Adekoya</strong>, a 200-level Computer Science student at Babcock University, Nigeria. I sit at the intersection of design and development — I care deeply about how things look and how they work.
+      </p>
+      <p>
+        My technical foundation spans multiple languages including Python, C++, and JavaScript, while my design interest drives me toward UI/UX, front-end development, and visual communication. I'm also building knowledge in Cybersecurity.
+      </p>
+      <p>
+        I'm currently seeking a <strong>summer internship</strong> in UI/UX Design, Web Design, or Graphic Design where I can contribute, learn, and grow in a real-world environment.
+      </p>
+      <div class="interests">
+        <div class="interests-title">Areas of Focus</div>
+        <div class="interest-item">UI/UX Design & User-Centred Development</div>
+        <div class="interest-item">Web Design & Front-End Development</div>
+        <div class="interest-item">Graphic Design & Visual Communication</div>
+        <div class="interest-item">Cybersecurity</div>
+      </div>
+    </div>
+    <div>
+      <div class="education-card">
+        <div class="edu-school">Babcock University</div>
+        <div class="edu-degree">B.Sc. Computer Science · 200 Level</div>
+        <div class="edu-year">2023 – PRESENT · ILISHAN-REMO, OGUN STATE</div>
+      </div>
+      <div class="coursework" style="margin-top:2px;">
+        <div class="coursework-title">Relevant Coursework</div>
+        <ul class="course-list">
+          <li>Data Structures & Algorithms</li>
+          <li>Object-Oriented Programming</li>
+          <li>Web Development (HTML, CSS, JS)</li>
+          <li>Database Systems (SQL & MySQL)</li>
+          <li>Computer Architecture & Organization</li>
+          <li>Introduction to Cybersecurity</li>
+          <li>Operations Research</li>
+          <li>Logic & Critical Thinking</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-inner">
+    <div>
+      <div class="contact-text">Let's build something <span class="accent">great.</span></div>
+      <p class="contact-sub">Open to internship opportunities in UI/UX, Web Design, and Front-End Development. Based in Lagos, Nigeria.</p>
+      <div class="contact-links">
+        <a href="mailto:ayoadekoya2007@gmail.com" class="contact-link">
+          <span>ayoadekoya2007@gmail.com</span>
+          <span class="contact-link-arrow">→</span>
+        </a>
+        <a href="tel:09027453602" class="contact-link">
+          <span>09027453602</span>
+          <span class="contact-link-arrow">→</span>
+        </a>
+        <a href="https://github.com/Ayomide-Adekoya/mide-projects" target="_blank" class="contact-link">
+          <span>github.com/Ayomide-Adekoya</span>
+          <span class="contact-link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+    <div class="availability">
+      <div class="avail-title">Status</div>
+      <div class="avail-status">
+        <div class="avail-dot"></div>
+        Available for Internships
+      </div>
+      <p class="avail-desc">
+        Currently a 200-level student actively seeking summer internship opportunities. Open to remote and on-site roles in Lagos and beyond.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-name">MIDE ADEKOYA</span>
+  <span>Computer Science · Babcock University · Lagos, Nigeria</span>
+  <span>© 2025</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
